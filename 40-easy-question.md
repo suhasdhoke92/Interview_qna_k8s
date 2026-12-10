@@ -76,7 +76,15 @@ Then I would check the **Events section** for messages such as `**FailedScheduli
 
 ### 12. What is the difference between **requests** and **limits** when troubleshooting?
 
-**Requests** are used by the Kubernetes **scheduler** to decide which node can accommodate a pod. **Limits** define the maximum resources a container can consume. CPU **limits** can cause throttling, while exceeding memory **limits** can result in **OOMKilled**.
+**Requests** define the resources a container is expected to need. The Kubernetes scheduler uses CPU and memory requests to determine whether a node has sufficient allocatable resources to schedule the pod.
+
+**Limits** define the maximum resources a container can consume.
+
+**CPU limit**: Can cause CPU throttling when the container reaches its limit.
+
+**Memory limit**: Exceeding the limit can result in OOMKilled.
+
+**Remember**: Requests influence scheduling, CPU limits cause throttling, and memory limits can cause OOMKilled.
 
 ### 13. Why is my application slow even when CPU usage looks low?
 
