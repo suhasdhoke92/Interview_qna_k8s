@@ -96,7 +96,15 @@ It usually means Kubernetes cannot create the container because a referenced **C
 
 ### 15. Why is a pod stuck in **ContainerCreating**?
 
-It is usually related to volume attachment or mount issues, CNI networking problems such as IP address exhaustion, or a slow image pull. I would check the pod events using `kubectl describe pod`.
+ContainerCreating means the pod has been scheduled to a node, but Kubernetes is still preparing the container before starting it.
+
+The common reasons are volume attachment or mount failures, slow image pulls, or CNI networking issues such as IP address exhaustion.
+
+I would start with `kubectl describe pod` and check the Events section to identify whether the problem is related to storage, image pulling, or networking. Then I would troubleshoot the specific component responsible.
+
+Important distinction:
+- **Pending** → Pod has not yet been successfully scheduled or is waiting for other prerequisites.
+- **ContainerCreating** → Pod is scheduled, but its container setup is still in progress.
 
 ### 16. Why is a pod Running but not Ready?
 
